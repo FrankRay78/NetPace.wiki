@@ -1,5 +1,3 @@
-# 🗺 Feature Roadmap 🗺
-
 | Feature | Description | How It Works | CLI Switches |
 |--------|-------------|--------------|--------------|
 | **Basic Download Test** | Download a file and measure average speed. | Single or parallel HTTP/TCP download using a known-size file. | `--url`, `--threads`, `--duration` |
