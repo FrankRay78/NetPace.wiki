@@ -1,5 +1,3 @@
-# NetPace: First 5 Features for IoT Market Entry
-
 ## Overview
 
 Based on NetPace's current feature set (console app, Ookla server discovery, download/upload/latency testing) and the IoT market analysis, these are the **first 5 features** to implement to start addressing the IoT market, prioritized by impact and feasibility.
