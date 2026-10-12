@@ -1,5 +1,3 @@
-# NetPace for IoT: Feature Requirements Analysis
-
 ## Executive Summary
 
 The Internet of Things (IoT) market represents a massive opportunity for NetPace, with 18.8 billion devices currently deployed and growth projected to 41.1 billion by 2030. IoT device manufacturers, fleet operators, and connectivity providers face significant challenges validating cellular connectivity across diverse deployment environments. This document outlines how NetPace can be tailored to serve this high-growth market.
