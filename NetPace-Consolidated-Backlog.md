@@ -121,20 +121,7 @@ Nine things the backlog builds on, so nothing above duplicates them.
 | Local IP address and hostname in CSV and JSON | Released |
 | Failure detection (`--fail-on`, request counts in every format) | Released in 0.24.0 |
 | Upload fix for Ookla servers that moved to HTTPS | Released in 0.25.0 |
-| Required result properties in `NetPace.Core` | On main, unreleased |
-| Server screening separated from measurement | On main, unreleased |
-| `--minimal` output format, replacing `--verbosity` | On main, unreleased |
-| `--diagnostics` per-request stream | Pull request #365, open |
-
-## Open questions
-
-Eight decisions and checks that would change the order or the shape of the items above.
-
-- [ ] Positioning: speedtest-go is open source, in Homebrew's main repository, and already has jitter, packet loss and source binding. Decide what NetPace leads with against it, and whether the first five still hold.
-- [ ] Item 1: is the NuGet package ID `NetPace` available for the tool?
-- [ ] Item 1: on macOS, ship the self-contained build inside the tool package, or make item 5 a prerequisite?
-- [ ] Item 16: should the file be JSON only, or also accept Ookla's XML exactly as saved from the discovery URL?
-- [ ] Item 16: can a self-hosted Ookla server be used without registration, beyond local testing? The answer decides how much item 16 is worth before item 27.
-- [ ] First five: is item 25 threshold exit codes the right fifth item, or should item 24 jitter take its place?
-- [ ] Packet loss: an early research note suggested the figure is already in Ookla's data. Check a raw server response before treating it as rejected.
-- [ ] Fold the three open GitHub issues into this backlog.
+| Required result properties in `NetPace.Core` | Released in 0.26.0 |
+| Server screening separated from measurement | Released in 0.26.0 |
+| `--minimal` output format, replacing `--verbosity` | Released in 0.26.0 |
+| `--diagnostics` per-request stream | Released in 0.26.0 |
