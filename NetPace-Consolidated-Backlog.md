@@ -114,14 +114,14 @@ Five items considered and rejected.
 
 Nine things the backlog builds on, so nothing above duplicates them.
 
-| Item | State |
+| Item | Release |
 | --- | --- |
-| Data-capped profiles (`--profile`, `--downloadsize`, `--uploadsize`) | Released |
-| Native AOT binaries for Linux and Windows, x64 and ARM64 | Released |
-| Local IP address and hostname in CSV and JSON | Released |
-| Failure detection (`--fail-on`, request counts in every format) | Released in 0.24.0 |
-| Upload fix for Ookla servers that moved to HTTPS | Released in 0.25.0 |
-| Required result properties in `NetPace.Core` | Released in 0.26.0 |
-| Server screening separated from measurement | Released in 0.26.0 |
-| `--minimal` output format, replacing `--verbosity` | Released in 0.26.0 |
-| `--diagnostics` per-request stream | Released in 0.26.0 |
+| Data-capped profiles (`--profile`, `--downloadsize`, `--uploadsize`) | [0.7.0](https://github.com/FrankRay78/NetPace/releases/tag/0.7.0) sizes, [0.24.0](https://github.com/FrankRay78/NetPace/releases/tag/0.24.0) `--profile` |
+| Native AOT binaries for Linux and Windows, x64 and ARM64 | [0.22.3](https://github.com/FrankRay78/NetPace/releases/tag/0.22.3) Linux, [0.23.4](https://github.com/FrankRay78/NetPace/releases/tag/0.23.4) Windows |
+| Local IP address and hostname in CSV and JSON | [0.21.0](https://github.com/FrankRay78/NetPace/releases/tag/0.21.0) |
+| Failure detection (`--fail-on`, request counts in every format) | [0.24.0](https://github.com/FrankRay78/NetPace/releases/tag/0.24.0) |
+| Upload fix for Ookla servers that moved to HTTPS | [0.25.0](https://github.com/FrankRay78/NetPace/releases/tag/0.25.0) |
+| Required result properties in `NetPace.Core` | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
+| Server screening separated from measurement | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
+| `--minimal` output format, replacing `--verbosity` | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
+| `--diagnostics` per-request stream | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
