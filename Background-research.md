@@ -24,7 +24,7 @@ The tool most people script against is being retired, and its users are choosing
 
 ## Gap analysis
 
-Every `speedtest-cli` switch was compared with NetPace as it stood in October 2026. The everyday switches are already covered, and each remaining gap became a backlog item.
+Every `speedtest-cli` switch was compared with NetPace as it stood in October 2026. The everyday switches are already covered, and each remaining gap became a backlog item. The comparison is a source of gaps, not a specification: NetPace competes for people leaving `speedtest-cli` without copying it switch for switch, and keeps its own switch names.
 
 | `speedtest-cli` switch | Purpose | NetPace today | Backlog item |
 | --- | --- | --- | --- |
@@ -34,9 +34,9 @@ Every `speedtest-cli` switch was compared with NetPace as it stood in October 20
 | `--simple` | Compact output | `--minimal` | Covered |
 | `--csv`, `--csv-delimiter` | CSV with speeds in bit/s | Same switches, but cells carry units by default and there are no server columns | 9, 11 |
 | `--csv-header` | Print the CSV header only on request | Header printed at the start of every run | 14 |
-| `--json` | JSON with numeric speeds, bytes transferred, and server and client details | JSON with formatted strings, and the server's location, sponsor and URL | 8, 10, 12, 13 |
+| `--json` | JSON with numeric speeds in bit/s, latency in ms, bytes transferred, and server and client details | JSON with formatted strings, and the server's location, sponsor and URL | 8, 10, 12, 13 |
 | `--list` | List servers by distance | `servers` command, with latency through `servers -l` | Covered |
-| `--server ID` | Choose a server by ID | `--server` takes a URL | 17, 18 |
+| `--server ID` | Choose a server by ID; scripts written for `speedtest-cli` pass an ID | `--server` takes a URL | 17, 18 |
 | `--exclude ID` | Leave a server out of selection | None | 19 |
 | `--mini URL` | Test against a custom server | `--server URL` | Covered |
 | `--source IP` | Bind to a source address | None | 20 |
