@@ -25,8 +25,6 @@ Start with the `dotnet tool` package, then alternate between reach and reasons t
 
 Next in line: item 24 jitter, item 9 raw numeric values in CSV, item 17 server IDs.
 
-Before any of these, tag a release. Everything merged since 0.25.0 on 1 September is unreleased, including server screening and `--minimal`.
-
 ## Reach
 
 Seven items that get NetPace installed and understood; today the only route is to download an archive and unzip it.
@@ -110,7 +108,7 @@ Five items considered and rejected.
 | Packet loss | Over HTTP, TCP retransmission hides real loss. The honest figure is failed requests, which NetPace already reports. |
 | Matching other tools' switch names | NetPace keeps its own names, such as `--minimal` and `--unit`. The migration page (item 6) maps them. |
 
-## Already shipped or in flight
+## Already shipped
 
 Nine things the backlog builds on, so nothing above duplicates them.
 
