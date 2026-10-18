@@ -16,6 +16,7 @@ The direction has two separate features, each with its own use case:
 ### The speed test
 
 - While the test runs, the screen shows the connection's behaviour: throughput live as it climbs, with latency under load alongside it. A percentage bar is not enough.
+- The live speed figure is the average since the test began, so it lands on exactly the speed the result reports. A graph, added later, shows the shape that the average smooths out.
 - The test ends with a verdict on how the connection will feel. The scale is not decided yet; see [Open questions](#open-questions).
 - The result fits on one screen as a compact card that is worth a screenshot. It is private by default: no IP address and no ISP unless asked for.
 - The card lives in the terminal only. NetPace does not post results anywhere, which keeps it consistent with *Shareable result image* under *Not doing* in the [Consolidated Backlog](NetPace-Consolidated-Backlog).
@@ -81,17 +82,18 @@ This list is in priority order. Items carry an E prefix so they do not clash wit
 | --- | --- | --- | --- | --- |
 | E1 | Quick wins | A successful run no longer ends with the "Try 'netpace --help'" hint, and a server with no sponsor name gets a meaningful label instead of "(Unknown)". |  | S |
 | E2 | Theme-ready foundation | Every colour and glyph in the default output comes from one named set, including good, warning and bad, with defined fallbacks for no colour, plain glyphs and narrow windows. The look does not change yet. |  | S to M |
-| E3 | Live speed view | While download and upload run, the user sees throughput live, as a number and a graph, in place of percentage bars. | Parked *Ramp-up visualiser* | M |
-| E4 | Latency under load in the speed test | Latency and jitter are measured during the transfer and plotted in the live view beside throughput. | 26, 24 | M |
-| E5 | Verdict research | The verdict scale is chosen from the candidates under [Open questions](#open-questions), with its thresholds sourced and cited. A research spike, not code. |  | S |
-| E6 | Feel verdict | The speed test ends with a verdict on how the connection will feel, using the scale chosen in E5. |  | M |
-| E7 | Result card | The final result is one compact, screenshot-worthy card that is private by default. |  | M |
-| E8 | `netpace monitor` | A new command shows latency, jitter and the machine's own traffic live on one timeline, probing gently, backing off when a server asks, and accepting a named or self-hosted server. |  | L |
-| E9 | Monitor pace control | The user picks how aggressively the monitor probes, with a profile option, an on-screen hint that pacing can be changed, and a keyboard shortcut that changes it live. |  | M |
-| E10 | Monitor outside a terminal | Piped or scripted, the monitor streams one machine-readable record per probe until stopped. |  | S to M |
-| E11 | Themes | Desert, autumn, Halloween and Christmas themes change colours, glyphs and the banner font. Seasonal themes switch on only if the user opts in. |  | M |
-| E12 | README demo | The README opens with an animated demo of the speed test and the monitor, generated from a script in the repository so it can be regenerated. | 7 | S |
-| E13 | LibreSpeed provider | Both the speed test and the monitor can run against a self-hosted LibreSpeed server. | 27 | L |
+| E3 | Live speed readout | While download and upload run, a speed figure beside each progress bar updates live and settles on exactly the speed the result reports. The bar stays. Raised as [#409](https://github.com/FrankRay78/NetPace/issues/409). |  | S |
+| E4 | Live speed graph | While download and upload run, the user also sees throughput as a graph, so ramp-up and stalls are visible. Builds on E3. | Parked *Ramp-up visualiser* | M |
+| E5 | Latency under load in the speed test | Latency and jitter are measured during the transfer and plotted in the live view beside throughput. | 26, 24 | M |
+| E6 | Verdict research | The verdict scale is chosen from the candidates under [Open questions](#open-questions), with its thresholds sourced and cited. A research spike, not code. |  | S |
+| E7 | Feel verdict | The speed test ends with a verdict on how the connection will feel, using the scale chosen in E6. |  | M |
+| E8 | Result card | The final result is one compact, screenshot-worthy card that is private by default. |  | M |
+| E9 | `netpace monitor` | A new command shows latency, jitter and the machine's own traffic live on one timeline, probing gently, backing off when a server asks, and accepting a named or self-hosted server. |  | L |
+| E10 | Monitor pace control | The user picks how aggressively the monitor probes, with a profile option, an on-screen hint that pacing can be changed, and a keyboard shortcut that changes it live. |  | M |
+| E11 | Monitor outside a terminal | Piped or scripted, the monitor streams one machine-readable record per probe until stopped. |  | S to M |
+| E12 | Themes | Desert, autumn, Halloween and Christmas themes change colours, glyphs and the banner font. Seasonal themes switch on only if the user opts in. |  | M |
+| E13 | README demo | The README opens with an animated demo of the speed test and the monitor, generated from a script in the repository so it can be regenerated. | 7 | S |
+| E14 | LibreSpeed provider | Both the speed test and the monitor can run against a self-hosted LibreSpeed server. | 27 | L |
 
 ### Later
 
