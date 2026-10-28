@@ -1,6 +1,6 @@
 This page sets the direction for how NetPace looks and behaves in a terminal: what it is aiming to be, the decisions already made, the principles every change follows, and a prioritised backlog that issues are drafted from. Last reviewed 18 October 2026.
 
-The [Road to 1.0](Road-to-1.0) decides which of these items are in the first release: E5, latency under load, is in, and so is the speed-test half of E14, the LibreSpeed provider; the rest are not. That page holds the decision; this one keeps the design.
+The [Road to 1.0](Road-to-1.0) decides which of these items are in the first release: E5, latency under load, E13, the README demo, and the speed-test half of E14, the LibreSpeed provider, are in; the rest are not. That page holds the decision; this one keeps the design.
 
 ## Direction
 
