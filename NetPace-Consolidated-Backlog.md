@@ -29,45 +29,45 @@ Next in line: item 24 jitter, item 9 raw numeric values in CSV, item 17 server I
 
 Seven items that get NetPace installed and understood; today the only route is to download an archive and unzip it.
 
-| No. | Feature | Why | Origin | Size |
-| --- | --- | --- | --- | --- |
-| 1 | `dotnet tool install -g` package | One-line install and update for anyone with the .NET 10 SDK, and `dnx` runs it without installing. [.NET 10 tool packages](https://learn.microsoft.com/en-us/dotnet/core/tools/rid-specific-tools) can carry the existing Native AOT binaries per platform. | Gap analysis | M |
-| 2 | Homebrew tap | `brew install` for macOS and Linux users. Homebrew's main repository [requires source builds](https://docs.brew.sh/Acceptable-Formulae), so a project-owned tap comes first. | Gap analysis | M |
-| 3 | winget manifest | One-line install on Windows. | Gap analysis | S to M |
-| 4 | Lowercase `netpace` command | The binary is `NetPace`, which is awkward on case-sensitive Linux. | New | S |
-| 5 | macOS Native AOT binaries | macOS gets only the large self-contained build, or needs the .NET runtime. | Demand research | M |
-| 6 | Migration page | A switch-by-switch mapping from other speed test tools, so a script can be ported in minutes. Documentation only. | Gap analysis | S |
-| 7 | README positioning | Lead with "single binary, no Docker, no setup" and replace the August 2025 screenshot. Documentation only. | Demand research | S |
+| No. | Feature | Why | Origin | Size | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `dotnet tool install -g` package | One-line install and update for anyone with the .NET 10 SDK, and `dnx` runs it without installing. [.NET 10 tool packages](https://learn.microsoft.com/en-us/dotnet/core/tools/rid-specific-tools) can carry the existing Native AOT binaries per platform. | Gap analysis | M | [#388](https://github.com/FrankRay78/NetPace/issues/388) |
+| 2 | Homebrew tap | `brew install` for macOS and Linux users. Homebrew's main repository [requires source builds](https://docs.brew.sh/Acceptable-Formulae), so a project-owned tap comes first. | Gap analysis | M | [#392](https://github.com/FrankRay78/NetPace/issues/392) |
+| 3 | winget manifest | One-line install on Windows. | Gap analysis | S to M | [#390](https://github.com/FrankRay78/NetPace/issues/390) |
+| 4 | Lowercase `netpace` command | The binary is `NetPace`, which is awkward on case-sensitive Linux. | New | S | [#373](https://github.com/FrankRay78/NetPace/issues/373) |
+| 5 | macOS Native AOT binaries | macOS gets only the large self-contained build, or needs the .NET runtime. | Demand research | M | [#407](https://github.com/FrankRay78/NetPace/issues/407) |
+| 6 | Migration page | A switch-by-switch mapping from other speed test tools, so a script can be ported in minutes. Documentation only. | Gap analysis | S |  |
+| 7 | README positioning | Lead with "single binary, no Docker, no setup" and replace the August 2025 screenshot. Documentation only. | Demand research | S |  |
 
 ## Script-ready output
 
 Eight items that let a script or log consume NetPace's results without parsing display text.
 
-| No. | Feature | Why | Origin | Size |
-| --- | --- | --- | --- | --- |
-| 8 | Raw numeric values in JSON | JSON emits `"18.67 Kbps"` and `"100 ms"` as strings. Scripts need numbers. | Gap analysis | S |
-| 9 | Raw numeric values in CSV | CSV cells carry units unless `--csv-header-units` and a fixed scale are both set. | Gap analysis | S |
-| 10 | Server details in JSON (ID, country, distance) | JSON has location, sponsor and URL only. | Gap analysis | S, after 17 |
-| 11 | Server columns in CSV | CSV has no server columns, so a log cannot show which server each row used. | Gap analysis | S |
-| 12 | Public IP and ISP in output | NetPace reports the local interface address. Logs that track ISP or address changes need the public one. | Gap analysis | S to M |
-| 13 | Bytes sent and received in output | Core records bytes processed, but JSON and CSV omit it. Useful on metered links. | Gap analysis | S |
-| 14 | CSV header control | NetPace prints the header at the start of every run, so appending from cron with `>>` repeats it. Check how `--file` append behaves first. | Gap analysis | S |
-| 15 | Device label and custom fields in output | A `--device-id` label and `--custom-field` key-value pairs, so a shared log can tell machines apart. | IoT research | S |
+| No. | Feature | Why | Origin | Size | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 8 | Raw numeric values in JSON | JSON emits `"18.67 Kbps"` and `"100 ms"` as strings. Scripts need numbers. | Gap analysis | S | [#371](https://github.com/FrankRay78/NetPace/issues/371), [#389](https://github.com/FrankRay78/NetPace/issues/389) |
+| 9 | Raw numeric values in CSV | CSV cells carry units unless `--csv-header-units` and a fixed scale are both set. | Gap analysis | S | [#378](https://github.com/FrankRay78/NetPace/issues/378) |
+| 10 | Server details in JSON (ID, country, distance) | JSON has location, sponsor and URL only. | Gap analysis | S, after 17 |  |
+| 11 | Server columns in CSV | CSV has no server columns, so a log cannot show which server each row used. | Gap analysis | S |  |
+| 12 | Public IP and ISP in output | NetPace reports the local interface address. Logs that track ISP or address changes need the public one. | Gap analysis | S to M |  |
+| 13 | Bytes sent and received in output | Core records bytes processed, but JSON and CSV omit it. Useful on metered links. | Gap analysis | S |  |
+| 14 | CSV header control | NetPace prints the header at the start of every run, so appending from cron with `>>` repeats it. Check how `--file` append behaves first. | Gap analysis | S |  |
+| 15 | Device label and custom fields in output | A `--device-id` label and `--custom-field` key-value pairs, so a shared log can tell machines apart. | IoT research | S |  |
 
 ## Servers and connection
 
 Eight items covering which servers NetPace tests against and how it connects to them. Item 16 is the new idea and makes item 19 largely unnecessary.
 
-| No. | Feature | Why | Origin | Size |
-| --- | --- | --- | --- | --- |
-| 16 | Custom server list file | Point NetPace at a file of servers and let screening pick the fastest. Serves private and self-hosted servers, a fixed set for consistent monitoring, and runs with no discovery call. | Demand research | M |
-| 17 | Server IDs in the model and the `servers` list | `IServer` has no ID, and the list shows location, sponsor and URL. Prerequisite for 10, 18 and 19. | Gap analysis | S to M |
-| 18 | Select a server by ID | `--server` takes a URL only; scripts and other tools identify a server by ID. | Gap analysis | S, after 17 |
-| 19 | Exclude servers | With item 16, a user curates the list instead. Build only if someone asks. | Gap analysis | S, after 17 |
-| 20 | Bind to a source address or interface | Multi-WAN homelabs, dual-WAN offices, and cellular versus ethernet on a gateway. | Demand research | M |
-| 21 | Single-connection mode | Parallelism is a Core setting with no switch. One connection simulates an ordinary file transfer. | Gap analysis | S |
-| 22 | HTTP timeout switch | Timeouts are Core settings with no switch. | Gap analysis | S |
-| 23 | HTTPS for discovery and tests | The discovery URL defaults to plain HTTP, and Ookla is moving its servers to HTTPS. | Gap analysis | S to M |
+| No. | Feature | Why | Origin | Size | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 16 | Custom server list file | Point NetPace at a file of servers and let screening pick the fastest. Serves private and self-hosted servers, a fixed set for consistent monitoring, and runs with no discovery call. | Demand research | M |  |
+| 17 | Server IDs in the model and the `servers` list | `IServer` has no ID, and the list shows location, sponsor and URL. Prerequisite for 10, 18 and 19. | Gap analysis | S to M |  |
+| 18 | Select a server by ID | `--server` takes a URL only; scripts and other tools identify a server by ID. | Gap analysis | S, after 17 |  |
+| 19 | Exclude servers | With item 16, a user curates the list instead. Build only if someone asks. | Gap analysis | S, after 17 |  |
+| 20 | Bind to a source address or interface | Multi-WAN homelabs, dual-WAN offices, and cellular versus ethernet on a gateway. | Demand research | M |  |
+| 21 | Single-connection mode | Parallelism is a Core setting with no switch. One connection simulates an ordinary file transfer. | Gap analysis | S |  |
+| 22 | HTTP timeout switch | Timeouts are Core settings with no switch. | Gap analysis | S |  |
+| 23 | HTTPS for discovery and tests | The discovery URL defaults to plain HTTP, and Ookla is moving its servers to HTTPS. | Gap analysis | S to M |  |
 
 On item 16's format: the Ookla discovery response NetPace reads today is XML, not JSON. Core already accepts a different discovery URL through `ServersUrl`, but the CLI has no switch for it and nothing reads a local file. A JSON file using Ookla's field names, with only `url` required, would be the simplest thing for a user to write by hand.
 
@@ -77,13 +77,13 @@ Items 16 and 27 are linked. Hosting a server in Ookla's network needs registrati
 
 Five measurements and behaviours that give someone a reason to choose NetPace, beyond the basics every speed test tool covers.
 
-| No. | Feature | Why | Origin | Size |
-| --- | --- | --- | --- | --- |
-| 24 | Jitter | Variation across the latency samples NetPace already collects, shown in every output format. | Demand research | S |
-| 25 | Threshold exit codes | `--min-download`, `--min-upload` and `--max-latency` give a non-zero exit when a result misses its target. Extends `--fail-on`. | Demand research | S |
-| 26 | Latency under load | Latency measured during a transfer, which exposes bufferbloat. The most distinctive of the measurement ideas. | Measurement ideas | M |
-| 27 | LibreSpeed provider | A second provider that anyone can self-host. It ends sole reliance on Ookla's endpoints and proves the provider interface. | Demand research | L |
-| 28 | Quick test mode | `--quick` uses the first or a cached server and five pings instead of twenty, cutting a run from 30 to 60 seconds down to 5 to 10. | IoT research | S to M |
+| No. | Feature | Why | Origin | Size | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 24 | Jitter | Variation across the latency samples NetPace already collects, shown in every output format. | Demand research | S |  |
+| 25 | Threshold exit codes | `--min-download`, `--min-upload` and `--max-latency` give a non-zero exit when a result misses its target. Extends `--fail-on`. | Demand research | S |  |
+| 26 | Latency under load | Latency measured during a transfer, which exposes bufferbloat. The most distinctive of the measurement ideas. | Measurement ideas | M |  |
+| 27 | LibreSpeed provider | A second provider that anyone can self-host. It ends sole reliance on Ookla's endpoints and proves the provider interface. | Demand research | L |  |
+| 28 | Quick test mode | `--quick` uses the first or a cached server and five pings instead of twenty, cutting a run from 30 to 60 seconds down to 5 to 10. | IoT research | S to M |  |
 
 ## Parked
 
