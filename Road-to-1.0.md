@@ -2,53 +2,65 @@ This page is the release plan for NetPace 1.0: who it is for, the one promise it
 
 ## Who 1.0 is for
 
-Someone whose connection stutters. A video call that freezes while someone else in the house downloads, a game that lags in the evening, a line that is fast on paper and bad to use. They want to know whether the line is the problem and how bad it is, from a terminal, on whatever machine they have, without installing a runtime.
+Someone who wants to know how their internet connection performs over days and weeks, not just once. They run a speed test on a schedule from a machine that is always on: a Raspberry Pi or home server in a homelab, or a small box in a branch office. They log the results, graph them, and want to hear when the line falls short. Many of them do this today with `speedtest-cli`, which was archived in April 2026 and whose Homebrew formula is disabled on 18 January 2027, so they are choosing what to switch to.
 
-It is not for the scripting audience, who are already served by every speed test tool including this one, and not for the fleet, IoT or MSP audiences, which are parked in the backlog. Those users are welcome; they are not who 1.0 is built for.
+It is not, for 1.0, the person who wants a polished one-off test in a terminal. That space now has several tools, and a browser test serves most of those people better. It is not the IoT, fleet or MSP audiences either, which stay parked in the backlog. Those users are welcome; they are not who 1.0 is built for.
+
+NetPace will always be free. What 1.0 is after is real users running it in production, which is the measure of whether the project's agentic development delivers software people rely on. The maintainer's own home network is the first such deployment.
 
 ## The promise
 
-**NetPace tells you how your connection will feel, not just how fast it is.**
+**NetPace is the speed test you can install, schedule and forget, and trust what it logs.**
 
 That sentence opens the README, and every item below exists to make it true.
 
 ## What 1.0 contains
 
-In build order. Each item is one row or one E-number elsewhere, and becomes one issue.
+In build order. Each item is one row or one E-number elsewhere, and becomes one issue unless it names issues already raised.
 
 | Order | Item | Source | Why it is in |
 | --- | --- | --- | --- |
-| 1 | The small fixes already on the board: a completed run ends on its result, latency on the server line, `--server-url` and `--server-name`. | Issues 450, 451, 452 | They touch the lines the result card will own, and the rename is pre-1.0 work by definition. |
-| 2 | Latency under load, measured in `NetPace.Core` and reported in every output format. | Backlog 26, Direction E5 | The measurement that makes NetPace different. Nothing else on this page is possible without it. The probing it needs is built as a standalone library capability, latency over time at a cadence for as long as asked, with the under-load figure being that capability run alongside a transfer, so the monitor after 1.0 reuses it rather than extracting it. |
-| 3 | Jitter, idle and under load. | Backlog 24 | It falls out of the same samples. |
-| 4 | Verdict research: the scale chosen from the candidates under *Open questions* on the direction page, thresholds sourced and cited. | Direction E6 | A research spike, not code. |
-| 5 | The verdict itself. | Direction E7 | The thing a user repeats to someone else. |
-| 6 | The live view and the result card for those figures. | Direction E4, E5, E8 | Designed once the data exists, not before. The card is the screenshot, and the screenshot is how the promise travels. |
-| 7 | A README that opens with the promise and an animated demo generated from a script in the repository. | Backlog 7, Direction E13 | Nobody has seen NetPace. The current screenshot is from August 2025. |
-| 8 | A pass over the public surface before tagging: option names, CSV and JSON fields, `NetPace.Core` members. | This page | Everything is frozen at the tag; see below. |
+| 1 | The small fixes already on the board: a completed run ends on its result, latency on the server line, `--server-url` and `--server-name`. | Issues 450, 451, 452 | Already drafted, and the rename is pre-1.0 work by definition. A pinned server URL is how a monitoring script keeps testing against the same server. |
+| 2 | Output that a log can rely on: file output without a byte-order mark, and CSV text fields escaped properly. | Issues 447, 460 | A log that a later tool cannot parse is worse than no log. |
+| 3 | Jitter. | Backlog 24, issue 454 | Every comparable tool reports it; a user switching would notice its absence. |
+| 4 | Latency under load, measured in `NetPace.Core` and reported in every output format. | Backlog 26, Direction E5, issue 458 | Ookla's own CLI, `speedtest-go` and `fast-cli` already report it. It gets NetPace to the start line rather than past it. |
+| 5 | Appending to a log without repeating the CSV header. | Backlog 14 | A scheduled run that appends to one file with `>>` writes the header every time today. |
+| 6 | Which server and which machine each result came from: server columns in CSV, and a device label with custom fields in CSV and JSON. | Backlog 11, 15 | A log gathered from several machines, or across server changes, cannot be read without them. |
+| 7 | Bytes sent and received in CSV and JSON. | Backlog 13 | Shows what a schedule costs on a capped or metered line. |
+| 8 | Threshold exit codes: `--min-download`, `--min-upload` and `--max-latency`. | Backlog 25 | Turns a scheduled run into a check that cron, systemd or a monitoring tool can act on. |
+| 9 | A *Migrating from speedtest-cli* guide: each switch and output field mapped to NetPace, finding a server's URL in place of its ID, and a ported cron line. | Backlog 6 | The moment of switching is where users are lost. Full parity is not the goal; a guide that makes the switch take minutes is. |
+| 10 | A *Running NetPace unattended* guide: a cron entry and a systemd timer, appending to a log, alerting on a threshold, and keeping a schedule within a data cap with `--profile`. Written from the maintainer's own Raspberry Pi deployment. | New | Shows the main use case working end to end, on real hardware. |
+| 11 | A README that opens with the promise, single binary and no Docker, the one-line installs, and links to both guides. | Backlog 7 | The current README sells a one-off test, and its screenshot is from August 2025. |
+| 12 | A pass over the public surface before tagging: option names, CSV and JSON fields, `NetPace.Core` members. | This page | Everything is frozen at the tag; see below. |
 
-Items 2 and 3 are library work first and need no terminal design. The terminal design waits for them, because every attempt to design it without real traces produced layouts nobody liked.
+Already shipped and part of the case for switching: one-line installs through Homebrew, winget and `dotnet tool`; Native AOT binaries for Linux, Windows and macOS on x64 and ARM64; numbers-only CSV and JSON; data-capped profiles; and `--loop`, `--count`, `--delay`, `--file` and `--fail-on`.
 
 ## What 1.0 does not contain
 
-Named so that nobody re-argues it. Each is worth doing; none makes the promise truer.
+Named so that nobody re-argues it. Each may be worth doing; none is needed for someone to switch.
 
-- The monitor, `netpace monitor`, and its pace control and non-interactive form. Direction E9 to E11. It may become what NetPace is known for, and it comes after the speed test can show how a connection feels.
-- Themes. Direction E12. The theme-ready foundation (E2) is built only if the live view and card need it on the way.
-- A LibreSpeed provider. Backlog 27, Direction E14.
-- Quick test mode. Backlog 28.
-- Custom server list file. Backlog 16. `--server-url` with `--server-name` covers the single self-hosted server; several servers from a file is a follow-on.
-- Threshold exit codes. Backlog 25. For the scripting audience.
-- Everything under *Parked* in the backlog: IoT, cloud service, MSP, and the narrower measurement ideas.
+- The "how it feels" verdict, the live graph and the result card. Direction E4 and E6 to E8. Research in October 2026 found the terminal grade-and-dashboard slot already taken by several tools released that year, and little demand for a verdict in comparable projects' issue trackers. The direction page keeps the design.
+- The monitor, `netpace monitor`. Direction E9 to E11.
+- Themes. Direction E12, and the colour-theme issue already raised.
+- A LibreSpeed provider. Backlog 27.
+- Custom server list file. Backlog 16. `--server-url` covers the single fixed server a monitoring script needs.
+- Quick test mode, source address or interface binding, single-connection mode, a timeout switch, and public IP and ISP in output. Backlog 28, 20, 21, 22 and 12.
+- HTTPS for discovery and tests. Backlog 23. Promoted only if Ookla's move to HTTPS stops plain HTTP from working.
+- Full switch-for-switch parity with `speedtest-cli`. The migration guide covers what does not carry over.
 - Naming a server by Ookla ID or by matching its name. Considered and rejected: an ID resolves only when the server is in the nearby subset Ookla returns, so the URL stays the handle.
+- Everything under *Parked* in the backlog: IoT, cloud service, MSP, and the narrower measurement ideas.
+
+## Open questions
+
+- **32-bit ARM.** Older Raspberry Pis and 32-bit Raspberry Pi OS cannot run the ARM64 binary. Whether a 32-bit ARM build is needed, and whether Native AOT supports it, is unchecked.
 
 ## What tagging 1.0 means
 
 The constitution's pre-1.0 stance ends when 1.0.0 is tagged. From then on a breaking change to the CLI or to `NetPace.Core` is discussed first, deprecated before removal, and classified under semantic versioning. So:
 
-- Every option name, every CSV column and JSON field, and every public member of `NetPace.Core` is frozen at the tag. Item 8 above is the pass that settles them, and any rename that is still wanted happens before it.
+- Every option name, every CSV column and JSON field, and every public member of `NetPace.Core` is frozen at the tag. Item 12 above is the pass that settles them, and any rename that is still wanted happens before it. For a tool whose output feeds other people's logs and dashboards, this freeze is part of the promise.
 - The standing pre-1.0 notice comes out of the README and the NuGet README at the tag.
-- The launch is part of the release, not something after it. Where it is posted and to whom is decided before tagging, and the demo in item 7 is what gets posted.
+- The launch is part of the release, not something after it. It goes where people running scheduled speed tests already talk, such as homelab and self-hosting communities, and the migration guide is what gets posted. Where exactly is decided before tagging.
 
 ## How this page is used
 

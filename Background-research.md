@@ -1,4 +1,4 @@
-This page records the research behind NetPace's direction: the opening it is aimed at, how it compares with the tool it can replace, what users of similar tools ask for, and three larger directions that were designed in detail and then deferred. The working backlog built from it is in Backlog. Last reviewed 11 October 2026.
+This page records the research behind NetPace's direction: the opening it is aimed at, how it compares with the tool it can replace, what users of similar tools ask for, and three larger directions that were designed in detail and then deferred. The working backlog built from it is in Backlog. Last reviewed 28 October 2026.
 
 ## Summary
 
@@ -72,6 +72,30 @@ What users ask of comparable tools shaped the backlog items that go beyond parit
 | Homelab and Proxmox users want a tool that runs without containers. | Lead the README with "no Docker, no setup, just a binary", and promote the library's test doubles to developers. | 7 |
 | ARM boards and Apple Silicon need native builds. | Extend the release matrix. Linux and Windows ARM64 with Native AOT have shipped; macOS Native AOT remains. | 5 |
 | Packet loss was requested in the same thread. | Set aside. A test that runs over HTTP cannot see lost packets, because TCP retransmits them. NetPace reports failed requests instead. | Not planned |
+
+## Connection-feel research
+
+In October 2026 the plan for 1.0 was to show how a connection will feel: latency and jitter under load, a plain-language verdict, a live terminal view and a result card. Three checks tested whether that was a gap worth aiming 1.0 at. They found that it was not, and the [Road to 1.0](Road-to-1.0) was redrawn around scheduled, unattended use.
+
+**Loaded latency is expected, not distinctive.** Ookla's own CLI reports latency and jitter during download and upload (JSON `download.latency` and `upload.latency`, each with `iqm`, `low`, `high` and `jitter`), against the same servers NetPace uses. [speedtest-go](https://github.com/showwin/speedtest-go) prints latency and jitter for each phase, and [fast-cli](https://github.com/sindresorhus/fast-cli) shows unloaded and loaded latency with `--verbose`.
+
+**The terminal grade-and-dashboard slot is taken.** Several tools released in 2026 already do it, none with much uptake:
+
+| Tool | What it offers | Servers | Platforms | Uptake |
+| --- | --- | --- | --- | --- |
+| [brr](https://github.com/allenan/brr) | A+ to F bufferbloat grade with a one-line verdict, sparklines | Cloudflare | Windows, macOS, Linux | 4 stars, one release in February 2026 |
+| [cfspeed](https://github.com/msedge-projects/cfspeed) | Grades for bufferbloat and stability, braille charts | Cloudflare | Windows, macOS, Linux | Created October 2026 |
+| [velo](https://github.com/bjarneo/velo) | A+ to F grade, full dashboard with a throughput timeline | Ookla | Linux only | 62 stars, created 27 October 2026 |
+
+Elsewhere: Cloudflare's web test rates streaming, gaming and video calls from Bad to Great ([AIM](https://developers.cloudflare.com/speed/aim/)), but no terminal tool exposing it was found. Apple's `networkQuality` is macOS only, [goresponsiveness](https://github.com/network-quality/goresponsiveness) has been inactive since January 2024, [Crusader](https://github.com/Zoxc/crusader) needs a server of your own, and [libreqos-test](https://test.libreqos.com/cli/) is a Linux-only preview.
+
+**Demand is weak.** About eleven requests for loaded latency or bufferbloat were found across the trackers of speedtest-go, Speedtest Tracker, LibreSpeed and fast-cli over nine years, none with more than eight reactions. Maintainers declined them or pointed to numbers already shown, for example Speedtest Tracker [#2262](https://github.com/alexjustesen/speedtest-tracker/issues/2262) and fast-cli [#85](https://github.com/sindresorhus/fast-cli/issues/85). One request asked for a per-activity verdict ([LibreSpeed #454](https://github.com/librespeed/speedtest/issues/454), one reaction). The issues that draw the most reactions ask for results that match Ookla, server choice, scheduling and alerts, packet loss, and averages over time.
+
+**What people do say.** In the [OpenWrt bufferbloat thread](https://forum.openwrt.org/t/2025-current-recommendations-for-bufferbloat-testing/241303) and on Hacker News ([2021](https://news.ycombinator.com/item?id=29225308), [2023](https://news.ycombinator.com/item?id=35936999)), people diagnosing lag reach for browser tests such as Waveform and Cloudflare. Their recurring complaints are results nobody explains, tools that need a server of your own, and Apple-only tooling. One commenter asked for "a one click tool that just went through this in order and gave a diagnosis." No one was found asking for a terminal tool.
+
+**What remains open** is narrow: per-activity verdicts in a terminal, a grade and live view on Ookla servers across all three operating systems, and advice on what to change. Any of the tools above could add these.
+
+Reddit, the bufferbloat.net site and the bloat mailing list returned nothing to the searches, and GitHub search matches keywords only, so differently worded requests may have been missed.
 
 ## Measurement ideas
 
