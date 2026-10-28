@@ -13,7 +13,7 @@ A feature earns a row here only if its absence would break a real script, or if 
 
 The Origin column names the section of Background research that each item came from.
 
-The [Road to 1.0](Road-to-1.0) decides which items are in the first release: 6, 7, 11, 13, 14, 15, 24, 25 and 26 are in; 12, 16, 20 to 23, 27, 28 and everything under *Parked* are not. That page holds the decision; this one keeps the inventory.
+The [Road to 1.0](Road-to-1.0) decides which items are in the first release: 6, 7, 11, 13 to 16, and 24 to 27 are in; 12, 20 to 23, 28 and everything under *Parked* are not. That page holds the decision; this one keeps the inventory.
 
 ## Proposed first five
 
