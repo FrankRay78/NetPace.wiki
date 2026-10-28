@@ -24,17 +24,18 @@ In build order. Each item is one row or one E-number elsewhere, and becomes one 
 | 2 | Output that a log can rely on: file output without a byte-order mark, and CSV text fields escaped properly. | Issues 447, 460 | A log that a later tool cannot parse is worse than no log. |
 | 3 | Jitter. | Backlog 24, issue 454 | Every comparable tool reports it; a user switching would notice its absence. |
 | 4 | Latency under load, measured in `NetPace.Core` and reported in every output format. | Backlog 26, Direction E5, issue 458 | Ookla's own CLI, `speedtest-go` and `fast-cli` already report it. It gets NetPace to the start line rather than past it. |
-| 5 | Appending to a log without repeating the CSV header. | Backlog 14 | A scheduled run that appends to one file with `>>` writes the header every time today. |
-| 6 | Which server and which machine each result came from: server columns in CSV, and a device label with custom fields in CSV and JSON. | Backlog 11, 15 | A log gathered from several machines, or across server changes, cannot be read without them. |
-| 7 | Bytes sent and received in CSV and JSON. | Backlog 13 | Shows what a schedule costs on a capped or metered line. |
-| 8 | Threshold exit codes: `--min-download`, `--min-upload` and `--max-latency`. | Backlog 25 | Turns a scheduled run into a check that cron, systemd or a monitoring tool can act on. |
-| 9 | A LibreSpeed provider: the speed test runs against a LibreSpeed server, the open-source server anyone can host. | Backlog 27, Direction E14 | Without it, testing against your own server means running Ookla's server software. With it, NetPace no longer depends only on Ookla's endpoints. |
-| 10 | A server list file: point NetPace at a file of servers, Ookla or LibreSpeed, and it chooses among them as it does from Ookla's list. | Backlog 16 | A monitoring setup wants a fixed set of servers to compare over time, including its own, and a run that needs no discovery call. |
-| 11 | Self-hosted test servers: supported Docker Compose setups for a LibreSpeed server and for an OoklaServer, documented and checked against NetPace in CI. | New | Gives the user a server on their own network in one command. LibreSpeed is the officially supported one; the OoklaServer setup stays a local build from Ookla's own download. |
-| 12 | A *Migrating from speedtest-cli* guide: each switch and output field mapped to NetPace, finding a server's URL in place of its ID, and a ported cron line. | Backlog 6 | The moment of switching is where users are lost. Full parity is not the goal; a guide that makes the switch take minutes is. |
-| 13 | A *Running NetPace unattended* guide: a cron entry and a systemd timer, appending to a log, alerting on a threshold, keeping a schedule within a data cap with `--profile`, and testing against a self-hosted server. Written from the maintainer's own Raspberry Pi deployment. | New | Shows the main use case working end to end, on real hardware. |
-| 14 | A README that opens with the promise, single binary and no Docker, the one-line installs, and links to both guides. | Backlog 7 | The current README sells a one-off test, and its screenshot is from August 2025. |
-| 15 | A pass over the public surface before tagging: option names, CSV and JSON fields, `NetPace.Core` members. | This page | Everything is frozen at the tag; see below. |
+| 5 | Choosing the number of connections: `--connections` from 1 to 32 overrides the profile's count, and `--connections 1` is a single-connection test. | Backlog 21, issue 461 | The load decides what latency under load shows, and a user tuning their router has to repeat a test at the same load. It also replaces `speedtest-cli --single`. |
+| 6 | Appending to a log without repeating the CSV header. | Backlog 14 | A scheduled run that appends to one file with `>>` writes the header every time today. |
+| 7 | Which server and which machine each result came from: server columns in CSV, and a device label with custom fields in CSV and JSON. | Backlog 11, 15 | A log gathered from several machines, or across server changes, cannot be read without them. |
+| 8 | Bytes sent and received in CSV and JSON. | Backlog 13 | Shows what a schedule costs on a capped or metered line. |
+| 9 | Threshold exit codes: `--min-download`, `--min-upload` and `--max-latency`. | Backlog 25 | Turns a scheduled run into a check that cron, systemd or a monitoring tool can act on. |
+| 10 | A LibreSpeed provider: the speed test runs against a LibreSpeed server, the open-source server anyone can host. | Backlog 27, Direction E14 | Without it, testing against your own server means running Ookla's server software. With it, NetPace no longer depends only on Ookla's endpoints. |
+| 11 | A server list file: point NetPace at a file of servers, Ookla or LibreSpeed, and it chooses among them as it does from Ookla's list. | Backlog 16 | A monitoring setup wants a fixed set of servers to compare over time, including its own, and a run that needs no discovery call. |
+| 12 | Self-hosted test servers: supported Docker Compose setups for a LibreSpeed server and for an OoklaServer, documented and checked against NetPace in CI. | New | Gives the user a server on their own network in one command. LibreSpeed is the officially supported one; the OoklaServer setup stays a local build from Ookla's own download. |
+| 13 | A *Migrating from speedtest-cli* guide: each switch and output field mapped to NetPace, finding a server's URL in place of its ID, and a ported cron line. | Backlog 6 | The moment of switching is where users are lost. Full parity is not the goal; a guide that makes the switch take minutes is. |
+| 14 | A *Running NetPace unattended* guide: a cron entry and a systemd timer, appending to a log, alerting on a threshold, keeping a schedule within a data cap with `--profile`, and testing against a self-hosted server. Written from the maintainer's own Raspberry Pi deployment. | New | Shows the main use case working end to end, on real hardware. |
+| 15 | A README that opens with the promise, single binary and no Docker, the one-line installs, and links to both guides. | Backlog 7 | The current README sells a one-off test, and its screenshot is from August 2025. |
+| 16 | A pass over the public surface before tagging: option names, CSV and JSON fields, `NetPace.Core` members. | This page | Everything is frozen at the tag; see below. |
 
 Already shipped and part of the case for switching: one-line installs through Homebrew, winget and `dotnet tool`; Native AOT binaries for Linux, Windows and macOS on x64 and ARM64; numbers-only CSV and JSON; data-capped profiles; and `--loop`, `--count`, `--delay`, `--file` and `--fail-on`.
 
@@ -45,7 +46,7 @@ Named so that nobody re-argues it. Each may be worth doing; none is needed for s
 - The "how it feels" verdict, the live graph and the result card. Direction E4 and E6 to E8. Research in October 2026 found the terminal grade-and-dashboard slot already taken by several tools released that year, and little demand for a verdict in comparable projects' issue trackers. The direction page keeps the design.
 - The monitor, `netpace monitor`. Direction E9 to E11.
 - Themes. Direction E12, and the colour-theme issue already raised.
-- Quick test mode, source address or interface binding, single-connection mode, a timeout switch, and public IP and ISP in output. Backlog 28, 20, 21, 22 and 12.
+- Quick test mode, source address or interface binding, a timeout switch, and public IP and ISP in output. Backlog 28, 20, 22 and 12.
 - HTTPS for discovery and tests. Backlog 23. Promoted only if Ookla's move to HTTPS stops plain HTTP from working.
 - Full switch-for-switch parity with `speedtest-cli`. The migration guide covers what does not carry over.
 - Naming a server by Ookla ID or by matching its name. Considered and rejected: an ID resolves only when the server is in the nearby subset Ookla returns, so the URL stays the handle.
@@ -59,7 +60,7 @@ Named so that nobody re-argues it. Each may be worth doing; none is needed for s
 
 The constitution's pre-1.0 stance ends when 1.0.0 is tagged. From then on a breaking change to the CLI or to `NetPace.Core` is discussed first, deprecated before removal, and classified under semantic versioning. So:
 
-- Every option name, every CSV column and JSON field, and every public member of `NetPace.Core` is frozen at the tag. Item 15 above is the pass that settles them, and any rename that is still wanted happens before it. For a tool whose output feeds other people's logs and dashboards, this freeze is part of the promise.
+- Every option name, every CSV column and JSON field, and every public member of `NetPace.Core` is frozen at the tag. Item 16 above is the pass that settles them, and any rename that is still wanted happens before it. For a tool whose output feeds other people's logs and dashboards, this freeze is part of the promise.
 - The standing pre-1.0 notice comes out of the README and the NuGet README at the tag.
 - The launch is part of the release, not something after it. It goes where people running scheduled speed tests already talk, such as homelab and self-hosting communities, and the migration guide is what gets posted. Where exactly is decided before tagging.
 

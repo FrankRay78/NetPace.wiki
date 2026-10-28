@@ -13,7 +13,7 @@ A feature earns a row here only if its absence would break a real script, or if 
 
 The Origin column names the section of Background research that each item came from.
 
-The [Road to 1.0](Road-to-1.0) decides which items are in the first release: 6, 7, 11, 13 to 16, and 24 to 27 are in; 12, 20 to 23, 28 and everything under *Parked* are not. That page holds the decision; this one keeps the inventory.
+The [Road to 1.0](Road-to-1.0) decides which items are in the first release: 6, 7, 11, 13 to 16, 21 and 24 to 27 are in; 12, 20, 22, 23, 28 and everything under *Parked* are not. That page holds the decision; this one keeps the inventory.
 
 ## Proposed first five
 
@@ -67,7 +67,7 @@ Eight items covering which servers NetPace tests against and how it connects to 
 | 18 | Select a server by ID | `--server` takes a URL only; scripts and other tools identify a server by ID. | Gap analysis | S, after 17 |  |
 | 19 | Exclude servers | With item 16, a user curates the list instead. Build only if someone asks. | Gap analysis | S, after 17 |  |
 | 20 | Bind to a source address or interface | Multi-WAN homelabs, dual-WAN offices, and cellular versus ethernet on a gateway. | Demand research | M |  |
-| 21 | Single-connection mode | Parallelism is a Core setting with no switch. One connection simulates an ordinary file transfer. | Gap analysis | S |  |
+| 21 | Single-connection mode | Parallelism is a Core setting with no switch. One connection simulates an ordinary file transfer. Covered by `--connections 1`. | Gap analysis | S | [#461](https://github.com/FrankRay78/NetPace/issues/461) |
 | 22 | HTTP timeout switch | Timeouts are Core settings with no switch. | Gap analysis | S |  |
 | 23 | HTTPS for discovery and tests | The discovery URL defaults to plain HTTP, and Ookla is moving its servers to HTTPS. | Gap analysis | S to M |  |
 
