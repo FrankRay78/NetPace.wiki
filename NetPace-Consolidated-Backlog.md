@@ -95,31 +95,3 @@ Four directions were researched and are out of the queue for now. Their designs,
 | Cloud service | `--upload` flag and history dashboard; AWS IoT Core fleet features; infrastructure as code; observability | A service to run and pay for before there are users to fill it. |
 | MSP product | Multi-tenant clients; scheduled tests with history; PDF reports; baselines and alerts; ticketing integration; white-label; web dashboard | A separate product built on top of the CLI. |
 | Measurement ideas | Ramp-up visualiser; concurrency optimiser; asset burst simulation; VPN and proxy test; cross-region benchmark; baseline regression; protocol test; raw TCP and UDP mode | Measurements for a narrow audience. Revisit once more people have NetPace installed. |
-
-## Not doing
-
-Five items considered and rejected.
-
-| Item | Reason |
-| --- | --- |
-| Shareable result image | It means posting results to speedtest.net as an unofficial client. |
-| Testing against a mini server | `--server` already takes a custom server URL. |
-| Turning off upload pre-allocation | NetPace streams uploads in small chunks, so there is nothing to pre-allocate. |
-| Packet loss | Over HTTP, TCP retransmission hides real loss. The honest figure is failed requests, which NetPace already reports. |
-| Matching other tools' switch names | NetPace keeps its own names, such as `--minimal` and `--unit`. The migration page (item 6) maps them. |
-
-## Already shipped
-
-Nine things the backlog builds on, so nothing above duplicates them.
-
-| Item | Release |
-| --- | --- |
-| Data-capped profiles (`--profile`, `--downloadsize`, `--uploadsize`) | [0.7.0](https://github.com/FrankRay78/NetPace/releases/tag/0.7.0) (`--downloadsize`/`--uploadsize`), [0.24.0](https://github.com/FrankRay78/NetPace/releases/tag/0.24.0) `--profile` |
-| Native AOT binaries for Linux and Windows, x64 and ARM64 | [0.22.3](https://github.com/FrankRay78/NetPace/releases/tag/0.22.3) (Linux), [0.23.4](https://github.com/FrankRay78/NetPace/releases/tag/0.23.4) (Windows) |
-| Local IP address and hostname in CSV and JSON | [0.21.0](https://github.com/FrankRay78/NetPace/releases/tag/0.21.0) |
-| Failure detection (`--fail-on`, request counts in every format) | [0.24.0](https://github.com/FrankRay78/NetPace/releases/tag/0.24.0) |
-| Upload fix for Ookla servers that moved to HTTPS | [0.25.0](https://github.com/FrankRay78/NetPace/releases/tag/0.25.0) |
-| Required result properties in `NetPace.Core` | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
-| Server screening separated from measurement | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
-| `--minimal` output format, replacing `--verbosity` | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
-| `--diagnostics` per-request stream | [0.26.0](https://github.com/FrankRay78/NetPace/releases/tag/0.26.0) |
