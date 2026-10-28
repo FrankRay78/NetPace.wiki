@@ -19,7 +19,7 @@ In build order. Each item is one row or one E-number elsewhere, and becomes one 
 | Order | Item | Source | Why it is in |
 | --- | --- | --- | --- |
 | 1 | The small fixes already on the board: a completed run ends on its result, latency on the server line, `--server-url` and `--server-name`. | Issues 450, 451, 452 | They touch the lines the result card will own, and the rename is pre-1.0 work by definition. |
-| 2 | Latency under load, measured in `NetPace.Core` and reported in every output format. | Backlog 26, Direction E5 | The measurement that makes NetPace different. Nothing else on this page is possible without it. |
+| 2 | Latency under load, measured in `NetPace.Core` and reported in every output format. | Backlog 26, Direction E5 | The measurement that makes NetPace different. Nothing else on this page is possible without it. The probing it needs is built as a standalone library capability, latency over time at a cadence for as long as asked, with the under-load figure being that capability run alongside a transfer, so the monitor after 1.0 reuses it rather than extracting it. |
 | 3 | Jitter, idle and under load. | Backlog 24 | It falls out of the same samples. |
 | 4 | Verdict research: the scale chosen from the candidates under *Open questions* on the direction page, thresholds sourced and cited. | Direction E6 | A research spike, not code. |
 | 5 | The verdict itself. | Direction E7 | The thing a user repeats to someone else. |
