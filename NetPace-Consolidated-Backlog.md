@@ -13,6 +13,8 @@ A feature earns a row here only if its absence would break a real script, or if 
 
 The Origin column names the section of Background research that each item came from.
 
+The [Road to 1.0](Road-to-1.0) decides which items are in the first release: 7, 24 and 26 are in; 16, 25, 27, 28 and everything under *Parked* are not. That page holds the decision; this one keeps the inventory.
+
 ## Proposed first five
 
 Start with the `dotnet tool` package, then alternate between reach and reasons to choose NetPace.
