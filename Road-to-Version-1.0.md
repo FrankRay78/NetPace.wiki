@@ -1,6 +1,6 @@
 This page is the release plan for NetPace 1.0: who it is for, the one promise it makes, what is in it, what is deliberately not, and what tagging 1.0 changes. It exists to say no. The detail behind each item stays where it is, in the [Consolidated Backlog](NetPace-Consolidated-Backlog) and the [Terminal Experience Direction](Terminal-Experience-Direction); this page holds only the decision. Last reviewed 28 October 2026.
 
-## Who Version 1.0 is for
+## Who 1.0 is for
 
 Someone who wants to know how their internet connection performs over days and weeks, not just once. They run a speed test on a schedule from a machine that is always on: a Raspberry Pi or home server in a homelab, or a small box in a branch office. They log the results, graph them, and want to hear when the line falls short. Some also run a test server of their own on the network, so they can tell a problem inside the house from a problem with the line. Many of them do this today with `speedtest-cli`, which was archived in April 2026 and whose Homebrew formula is disabled on 18 January 2027, so they are choosing what to switch to.
 
@@ -14,7 +14,7 @@ NetPace will always be free. What 1.0 is after is real users running it in produ
 
 That sentence opens the README, and every item below exists to make it true.
 
-## What Version 1.0 contains
+## What 1.0 contains
 
 In build order. Each item is one row or one E-number elsewhere, and becomes one issue unless it names issues already raised.
 
