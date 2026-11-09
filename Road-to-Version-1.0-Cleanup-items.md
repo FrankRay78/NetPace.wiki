@@ -53,4 +53,4 @@ Changing any of these after 1.0 breaks a `NetPace.Core` consumer. Together they 
 
 ## How this page is used
 
-Each open item becomes its own issue, in the order above; once all are raised, #361 and #372 can be closed. An item that turns out not to matter for 1.0 moves to section 6 rather than off the page.
+This page is where these findings are tracked: #361 and #372 were closed on 9 November 2026 in its favour. Each open item becomes its own issue when it is picked up, in the order above, and is marked here with that issue's number. An item that turns out not to matter for 1.0 moves to section 6 rather than off the page.
