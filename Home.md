@@ -8,3 +8,7 @@ Behind it:
 - [NetPace Consolidated Backlog](NetPace-Consolidated-Backlog), every feature considered, with its size and origin.
 - [Background research](Background-research), how NetPace compares with other tools and the market opening behind the backlog.
 - [Distribution and signing](Distribution-and-signing) and [Official package repositories](Official-package-repositories), how NetPace reaches machines.
+
+Working notes:
+
+- [Dogfooding a Flaky Home Network](Dogfooding-a-Flaky-Home-Network), investigating a real home network with NetPace and two Raspberry Pis, collected as material for a public guide.
