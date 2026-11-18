@@ -1,6 +1,6 @@
 Welcome to the NetPace wiki.
 
-Start with the [Road to 1.0](Road-to-1.0): who the first release is for, the one promise it makes, what is in it and what is deliberately not.
+Start with the [Road to 1.0](Road-to-Version-1.0): who the first release is for, the one promise it makes, what is in it and what is deliberately not.
 
 Behind it:
 
