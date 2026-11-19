@@ -12,3 +12,4 @@ Behind it:
 Working notes:
 
 - [Dogfooding a Flaky Home Network](Dogfooding-a-Flaky-Home-Network), investigating a real home network with NetPace and two Raspberry Pis, collected as material for a public guide.
+- [PR Review Rounds Analysis](PR-Review-Rounds-Analysis), why carefully built pull requests still come back from the automatic review with things to fix, and what might change.
