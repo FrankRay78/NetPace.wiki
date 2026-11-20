@@ -75,11 +75,11 @@ These are directions to discuss, not designs.
 
    At best this catches 1 to 4 of the 24 Majors, not the 8 first suggested. The dry-run review in recommendation 1 applies the same rules as Review B and catches the judgement cases too.
 3. **Ask "would a test fail if this were reverted?" before the pull request.** That one question accounts for 9 Majors raised after the pull request opened. `pr-test-analyzer` does not ask it the way Review B's Tests pass does.
-4. **Fix review findings where the suite can run.** Either give the `@claude` workflow `dotnet` and `gh api`, or make fixes locally through something that runs the suite before pushing.
+4. ~~**Fix review findings where the suite can run.**~~ **Not worth doing**, decided on 20 November 2026. `@claude` made review fixes on six pull requests (#536, #538, #539, #541, #561, #563), all between 9 and 17 November. Since #546, review fixes have mostly been made locally, where the suite runs, and recommendation 1 would move the Major fixes on chain-built pull requests there too. Letting the `@claude` job build and test would mean adding .NET, `dotnet` and `gh` permissions and a way to accept snapshots, for a use that has largely stopped. The working rule instead: make code fixes locally, and use `@claude` for questions. Revisit if code-fix requests to `@claude` come back.
 5. **Decide what a follow-up round is for.** If it confirms the fixes and raises only Majors on the new changes, the chain ends. If it reviews the new changes in full, it keeps finding Minors in its own fixes.
 6. **Only then, consider automating the "help me decide" step.** Once the first four cut the Major rate, what remains is mostly deciding which Minors are cheap. That could become a fixed policy or a command, but it is worth waiting until there is less to decide.
 
-Suggested order: 1 and 4 first (largest effect, both upstream), then 3, then decide on 5.
+Suggested order: 1 first (largest effect), then 3, then decide on 5.
 
 ## Limits of this analysis
 
