@@ -68,13 +68,18 @@ On #536 to #541 (9 and 10 November) the review re-raised every unaddressed Minor
 These are directions to discuss, not designs.
 
 1. **Give Review A the same rules as Review B.** Let `/gaffer:verify`'s reviewers read `REVIEW.md` → *Severity* and the *Testing* and *Acceptance criteria* rules in `CONVENTIONS.md`, or run Review B's checks as Review A. Sharing the rules does not bias Review B, which still sees none of Review A's findings. This targets the 8 rule breaches, and it is a change to gaffer, not to NetPace.
-2. **Turn the rule checks a script can do into scripts.** Several rule Majors can be matched by pattern: `Assert.Contains` against `result.Output` in console tests, or a `SCENARIO:` marker with no matching label (the reverse of what `scripts/traceability-check.sh` checks today). A deterministic check is cheaper and more reliable than a prompt rule.
+2. ~~**Turn the rule checks a script can do into scripts.**~~ **Not worth doing**, decided on 20 November 2026. Checked against the code, few of the rule Majors can be matched by pattern:
+   - *Snapshot rule.* The console tests already hold about 100 targeted `Assert.Contains` checks on output, across 27 files, and most are allowed by the carve-out in `CONVENTIONS.md` → *Testing* for "one specific line present or absent". The breaches in #541, #542 and #546 differ from those in intent, not in pattern, so a script could only guess.
+   - *Invented `SCENARIO:` markers.* Leaving these to review was a deliberate decision, recorded in `scripts/traceability-check.sh` and `CONVENTIONS.md` → *Acceptance criteria*. A check limited to markers the branch adds would work, but it would have caught one Major (#541).
+   - *The rest.* Missing RED-GREEN evidence, the Windows hand check and tests that pin mechanism cannot be scripted.
+
+   At best this catches 1 to 4 of the 24 Majors, not the 8 first suggested. The dry-run review in recommendation 1 applies the same rules as Review B and catches the judgement cases too.
 3. **Ask "would a test fail if this were reverted?" before the pull request.** That one question accounts for 9 Majors raised after the pull request opened. `pr-test-analyzer` does not ask it the way Review B's Tests pass does.
 4. **Fix review findings where the suite can run.** Either give the `@claude` workflow `dotnet` and `gh api`, or make fixes locally through something that runs the suite before pushing.
 5. **Decide what a follow-up round is for.** If it confirms the fixes and raises only Majors on the new changes, the chain ends. If it reviews the new changes in full, it keeps finding Minors in its own fixes.
 6. **Only then, consider automating the "help me decide" step.** Once the first four cut the Major rate, what remains is mostly deciding which Minors are cheap. That could become a fixed policy or a command, but it is worth waiting until there is less to decide.
 
-Suggested order: 1 and 4 first (largest effect, both upstream), then 2 and 3, then decide on 5.
+Suggested order: 1 and 4 first (largest effect, both upstream), then 3, then decide on 5.
 
 ## Limits of this analysis
 
