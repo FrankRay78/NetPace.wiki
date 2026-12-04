@@ -7,6 +7,7 @@ Behind it:
 - [Terminal Experience Direction](Terminal-Experience-Direction), how NetPace looks and behaves in a terminal, and the backlog of terminal work.
 - [NetPace Consolidated Backlog](NetPace-Consolidated-Backlog), every feature considered, with its size and origin.
 - [Background research](Background-research), how NetPace compares with other tools and the market opening behind the backlog.
+- [ArduPilot and Companion Computers](ArduPilot-and-Companion-Computers), whether NetPace has a place on drones and other ArduPilot vehicles, and what it would take.
 - [Distribution and signing](Distribution-and-signing) and [Official package repositories](Official-package-repositories), how NetPace reaches machines.
 
 Working notes:
