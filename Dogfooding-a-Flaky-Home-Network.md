@@ -102,7 +102,7 @@ A 24-hour run at a 15-minute delay is about 96 rows, which any spreadsheet handl
 | `LatencyMilliseconds` vs `DownloadLatencyMilliseconds` | Latency at idle vs during the download. A big jump under load is bufferbloat (the router queuing too much traffic), which makes a fast line feel slow. |
 | `ServerSponsor` | Should stay the same once the server is pinned. If it changes, the rows are not comparable. |
 | Gaps between timestamps | Failed runs. Match them against `internet-errors.log`. |
-| `IPAddress` | The machine's **local** address (for example `192.168.1.x`), not the public one, so it does **not** reveal ISP reconnects. Backlog item 12 (public IP and ISP in output) would change that. |
+| `IPAddress` | The machine's **local** address (for example `192.168.1.x`), not the public one, so it does **not** reveal ISP reconnects. It is renamed `LocalIPAddress` before 1.0 ([#643](https://github.com/FrankRay78/NetPace/issues/643)); the public address and ISP were dropped from 1.0 (backlog item 12). |
 
 ### Ways to analyse it, simplest first
 
@@ -146,5 +146,5 @@ Fill in as the investigation runs.
 
 Anything awkward found while using NetPace for real: setup steps, confusing output, analysis done by hand. Each is either a line for the guide or an issue for NetPace.
 
-- Seen already: the CSV's `IPAddress` column looks like it could reveal ISP reconnects, but it is the local address (backlog item 12).
+- Seen already: the CSV's `IPAddress` column looks like it could reveal ISP reconnects, but it is the local address. Fixed by renaming it `LocalIPAddress` ([#643](https://github.com/FrankRay78/NetPace/issues/643)); the public address itself was dropped from 1.0 (backlog item 12).
 - Seen already: there is no way to read a log back with NetPace itself (see the `report` idea above).
