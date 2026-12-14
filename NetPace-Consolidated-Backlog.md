@@ -17,7 +17,7 @@ The Origin column names the section of Background research that each item came f
 
 The [Road to Version 1.0](Road-to-Version-1.0) decides which items are in the first release: 6, 7, 11 to 18, 20 to 22 and 24 to 27 are in, with 17 and 18 as its `--server-id` row; 19, 23, 28 and everything under *Parked* are not; 1 to 5, 8 and 9 shipped before it was written. Item 10 follows from 1.0 row 10, since CSV and JSON carry the same fields. That page holds the decision and tracks what has shipped; this one keeps the inventory.
 
-Status on 4 December 2026: every item with an issue below has shipped. Of the items in 1.0, 6, 7, 10, 12, 17, 18 and 20 have not.
+Status on 14 December 2026: every item in 1.0 has shipped, and every item with an issue below has shipped. Item 10 is in part: JSON carries the server ID, but not its country or distance. Items 19, 23 and 28, which are not in 1.0, have no issue. Whether 1.0 itself is reached is tracked on the [Road to Version 1.0](Road-to-Version-1.0).
 
 ## Proposed first five
 
@@ -33,7 +33,7 @@ Next in line: item 24 jitter, item 9 raw numeric values in CSV, item 17 server I
 
 ## Reach
 
-Seven items that get NetPace installed and understood. Items 1 to 5 have shipped; the two documentation items have not.
+Seven items that get NetPace installed and understood. All seven have shipped.
 
 | No. | Feature | Why | Origin | Size | Issue |
 | --- | --- | --- | --- | --- | --- |
@@ -42,8 +42,8 @@ Seven items that get NetPace installed and understood. Items 1 to 5 have shipped
 | 3 | winget manifest | One-line install on Windows. | Gap analysis | S to M | [#390](https://github.com/FrankRay78/NetPace/issues/390) |
 | 4 | Lowercase `netpace` command | The binary is `NetPace`, which is awkward on case-sensitive Linux. | New | S | [#373](https://github.com/FrankRay78/NetPace/issues/373) |
 | 5 | macOS Native AOT binaries | macOS gets only the large self-contained build, or needs the .NET runtime. | Demand research | M | [#407](https://github.com/FrankRay78/NetPace/issues/407) |
-| 6 | Migration page | A switch-by-switch mapping from other speed test tools, so a script can be ported in minutes. Documentation only. | Gap analysis | S |  |
-| 7 | README positioning | Lead with "single binary, no Docker, no setup" and replace the August 2025 screenshot. Documentation only. | Demand research | S |  |
+| 6 | Migration page | A switch-by-switch mapping from other speed test tools, so a script can be ported in minutes. Documentation only. | Gap analysis | S | [#638](https://github.com/FrankRay78/NetPace/issues/638) |
+| 7 | README positioning | Lead with "single binary, no Docker, no setup" and replace the August 2025 screenshot. Documentation only. | Demand research | S | [#640](https://github.com/FrankRay78/NetPace/issues/640) |
 
 ## Script-ready output
 
@@ -53,7 +53,7 @@ Eight items that let a script or log consume NetPace's results without parsing d
 | --- | --- | --- | --- | --- | --- |
 | 8 | Raw numeric values in JSON | JSON emits `"18.67 Kbps"` and `"100 ms"` as strings. Scripts need numbers. | Gap analysis | S | [#371](https://github.com/FrankRay78/NetPace/issues/371), [#389](https://github.com/FrankRay78/NetPace/issues/389) |
 | 9 | Raw numeric values in CSV | CSV cells carry units unless `--csv-header-units` and a fixed scale are both set. | Gap analysis | S | [#378](https://github.com/FrankRay78/NetPace/issues/378) |
-| 10 | Server details in JSON (ID, country, distance) | JSON has location, sponsor and URL only. | Gap analysis | S, after 17 |  |
+| 10 | Server details in JSON (ID, country, distance) | JSON has location, sponsor and URL only. The ID shipped with item 17 as `ServerId`; country and distance have not. | Gap analysis | S, after 17 | [#635](https://github.com/FrankRay78/NetPace/issues/635) (the ID) |
 | 11 | Server columns in CSV | CSV has no server columns, so a log cannot show which server each row used. | Gap analysis | S | [#464](https://github.com/FrankRay78/NetPace/issues/464) |
 | 12 | Public IP and ISP in output | NetPace reports the local interface address. Logs that track ISP or address changes need the public one. Dropped from 1.0 in December 2026, and only the rename of `IPAddress` to `LocalIPAddress` goes ahead; see [Road to Version 1.0](Road-to-Version-1.0), *What 1.0 does not contain*. | Gap analysis | S to M | [#637](https://github.com/FrankRay78/NetPace/issues/637) (closed), [#643](https://github.com/FrankRay78/NetPace/issues/643) (the rename) |
 | 13 | Bytes sent and received in output | Core records bytes processed, but JSON and CSV omit it. Useful on metered links. | Gap analysis | S | [#592](https://github.com/FrankRay78/NetPace/issues/592) |
@@ -67,10 +67,10 @@ Eight items covering which servers NetPace tests against and how it connects to 
 | No. | Feature | Why | Origin | Size | Issue |
 | --- | --- | --- | --- | --- | --- |
 | 16 | Custom server list file | Point NetPace at a file of servers and let screening pick the fastest. Serves private and self-hosted servers, a fixed set for consistent monitoring, and runs with no discovery call. | Demand research | M | [#596](https://github.com/FrankRay78/NetPace/issues/596) |
-| 17 | Server IDs in the model and the `servers` list | `IServer` has no ID, and the list shows location, sponsor and URL. Prerequisite for 10, 18 and 19. | Gap analysis | S to M |  |
-| 18 | Select a server by ID | `--server` takes a URL only; scripts and other tools identify a server by ID. | Gap analysis | S, after 17 |  |
+| 17 | Server IDs in the model and the `servers` list | `IServer` has no ID, and the list shows location, sponsor and URL. Prerequisite for 10, 18 and 19. | Gap analysis | S to M | [#635](https://github.com/FrankRay78/NetPace/issues/635) |
+| 18 | Select a server by ID | `--server` takes a URL only; scripts and other tools identify a server by ID. Shipped as `--server-id`, for Ookla's list and for a server list file. | Gap analysis | S, after 17 | [#635](https://github.com/FrankRay78/NetPace/issues/635), [#655](https://github.com/FrankRay78/NetPace/issues/655) |
 | 19 | Exclude servers | With item 16, a user curates the list instead. Build only if someone asks. | Gap analysis | S, after 17 |  |
-| 20 | Bind to a source address or interface | Multi-WAN homelabs, dual-WAN offices, and cellular versus ethernet on a gateway. | Demand research | M |  |
+| 20 | Bind to a source address or interface | Multi-WAN homelabs, dual-WAN offices, and cellular versus ethernet on a gateway. | Demand research | M | [#636](https://github.com/FrankRay78/NetPace/issues/636) |
 | 21 | Single-connection mode | Parallelism is a Core setting with no switch. One connection simulates an ordinary file transfer. Covered by `--connections 1`. | Gap analysis | S | [#461](https://github.com/FrankRay78/NetPace/issues/461) |
 | 22 | HTTP timeout switch | Timeouts are Core settings with no switch. Shipped as a limit on the whole run, `--time-limit`. | Gap analysis | S | [#555](https://github.com/FrankRay78/NetPace/issues/555) |
 | 23 | HTTPS for discovery and tests | The discovery URL defaults to plain HTTP, and Ookla is moving its servers to HTTPS. | Gap analysis | S to M |  |
