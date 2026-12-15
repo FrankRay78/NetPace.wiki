@@ -1,11 +1,11 @@
-This page records research into whether NetPace has a place in the ArduPilot ecosystem: where a speed test could run on an ArduPilot vehicle, what NetPace already offers there, four possible opportunities and the evidence of demand for them. Last reviewed 4 December 2026.
+This page records research into whether NetPace has a place in the ArduPilot ecosystem: where a speed test could run on an ArduPilot vehicle, what NetPace already offers there, four possible opportunities and the evidence of demand for them. Last reviewed 4 December 2026; profile choice and connection binding updated 15 December 2026.
 
 ## Summary
 
 ArduPilot is an open-source autopilot for drones, planes, rovers, boats and submarines. NetPace cannot run on the flight controller itself, but it fits the companion computer beside it, the small Linux board that carries a vehicle's network links.
 
 - **The fit.** NetPace already runs natively on the boards companion computers use, keeps to a data cap on cellular links, and gives a pass or fail exit code against speed and latency targets.
-- **The best opportunity.** A pre-flight check of a vehicle's 4G link. It mostly works today, and the one missing piece, binding to a source address, is already row 7 of the [Road to 1.0](Road-to-Version-1.0).
+- **The best opportunity.** A pre-flight check of a vehicle's 4G link. It works today where the link under test is the one the board already uses. Choosing between several connections, with `--local-ipaddress`, shipped as row 7 of the [Road to 1.0](Road-to-Version-1.0) after 0.30.0, so it needs the release that follows.
 - **Worth a separate project later.** A BlueOS extension. None of the 65 extensions in the BlueOS store runs an internet speed test.
 - **Distinctive but parked.** Reading the vehicle's position over MAVLink to map coverage at altitude, and sending results to the ground station. It revives the parked IoT location-tagging idea and needs a MAVLink dependency.
 - **Ruled out.** A Mission Planner integration. Mission Planner targets .NET Framework 4.7.2, which cannot load `NetPace.Core`.
@@ -24,7 +24,7 @@ Between them run the links: SiK and other telemetry radios, Wi-Fi, 4G/LTE (often
 ## What NetPace already offers
 
 - **Native binaries for the boards.** `linux-arm64` and 32-bit `linux-arm` builds with no runtime to install. The 32-bit build's release smoke test runs it on a stock Debian 12 armhf install, the base of Raspberry Pi OS.
-- **A data cap for cellular links.** `--profile tiny` uses at most 1 MiB a run.
+- **A data cap for cellular links.** `--profile small` moved 12 to 14 MiB a run in the lab, enough for a usable speed figure. `--profile tiny` moves about 1 MiB, but is too small to judge a speed by (see opportunity 1).
 - **A pass or fail answer.** `--min-download`, `--min-upload` and `--max-latency` exit 3 when a target is missed.
 - **A test against your own server.** `--provider librespeed --server-url <address>` measures the path to a server you host, so a LibreSpeed server at the ground station end measures the vehicle-to-operator path rather than the path to an Ookla server.
 - **Labels for shared logs.** `--device-id` and `--custom-field` tell vehicles and flights apart in CSV and JSON output.
@@ -36,15 +36,24 @@ Between them run the links: SiK and other telemetry radios, Wi-Fi, 4G/LTE (often
 
 **The need.** An operator flying over 4G needs to know before take-off whether the link can carry the video and telemetry. A go or no-go answer is what a pre-flight checklist wants.
 
-**What works today.** A command such as the one below, run on the companion computer against a LibreSpeed server at the ground station end, almost does the job. The exit code is the go or no-go answer. `tiny` keeps the data cost down at the expense of a noisier figure; a larger profile trades data for accuracy.
+**What works today.** A command such as the one below, run on the companion computer against a LibreSpeed server at the ground station end, does the job. The exit code is the go or no-go answer: 0 is go, and 3 is a missed target. Run it on the ground only, never in flight, because the test fills the same link that carries the telemetry.
 
 ```bash
-netpace --provider librespeed --server-url http://<ground-station>/ --profile tiny --min-upload 5Mbps --max-latency 150ms
+netpace --provider librespeed --server-url http://<ground-station>/ --profile small --min-upload 3Mbps --max-latency 150ms
 ```
 
-**The gap.** A companion computer usually has Wi-Fi, used for set-up on the ground, alongside the LTE modem, so the check must be able to say which connection to test. That is binding to a source address, backlog item 20, already row 7 of the [Road to 1.0](Road-to-Version-1.0) and not yet started. This use case adds weight to that row rather than creating new work. One thing to check when it is built: on Linux, binding a socket to the LTE interface's address may not send the traffic over the LTE interface unless there is a routing rule for that source address, so binding to an interface by name may be what this case needs.
+**Why not `tiny`.** It uploads about 50 KB, which is over before the transfer reaches the link's speed, so it calls a healthy link a no-go. Measured on 15 December 2026 against LibreSpeed, five runs each, on simulated links added to a scratch copy of the slow-link lab, with the targets above:
 
-**The work.** Item 20, then a User Guide section on running NetPace on a companion computer. Small.
+| Simulated link | Upload capacity | `small` | `tiny` |
+| --- | --- | --- | --- |
+| Good 4G, 60 ms round trip | 10 Mbps | 7.9 to 8.5 Mbps, go 5 of 5 | 1.7 to 1.8 Mbps, no-go 5 of 5 |
+| Weak 4G, 100 ms round trip | 1.5 Mbps | 1.4 Mbps, no-go 5 of 5 | 0.8 to 0.9 Mbps, no-go 5 of 5 |
+
+The same happens against an Ookla server. These are simulated links, not a real modem, so a run over a real 4G connection is still wanted.
+
+**Choosing the connection.** A companion computer usually has Wi-Fi, used for set-up on the ground, alongside the LTE modem, so the check must be able to say which connection to test. That is `--local-ipaddress`, shipped in [#646](https://github.com/FrankRay78/NetPace/pull/646) after 0.30.0. NetPace chooses the address and the host chooses the route: on Linux it usually takes a source-based routing rule as well, or the run may cross the default connection while reporting the other address ([User Guide](https://github.com/FrankRay78/NetPace/blob/main/USER_GUIDE.md#testing-over-a-chosen-connection)). Where LTE or Starlink is the board's only way out, neither is needed.
+
+**The work.** A User Guide section on running NetPace on a companion computer, including the routing rule. Small.
 
 ### 2. A BlueOS extension
 
@@ -83,12 +92,12 @@ The audience is real but small, which is the same reason the IoT direction was p
 
 ## Recommendation
 
-1. **Now.** Nothing beyond the Road to 1.0. Row 7, binding to a source address, is the one prerequisite and is already planned. When it is built, include the companion computer case among its scenarios, and check the routing point under opportunity 1.
-2. **After row 7.** Write the User Guide section on running a pre-flight link check on a companion computer, then post it on [discuss.ardupilot.org](https://discuss.ardupilot.org/) and the [Blue Robotics forum](https://discuss.bluerobotics.com/) to gauge interest.
+1. **Now.** Cut the release that carries `--local-ipaddress`, and run the check over a real 4G connection.
+2. **Then.** Write the User Guide section on running a pre-flight link check on a companion computer, and post about it on [discuss.ardupilot.org](https://discuss.ardupilot.org/) and the [Blue Robotics forum](https://discuss.bluerobotics.com/) to gauge interest.
 3. **Only if that draws interest.** The BlueOS extension, then the pymavlink recipe, then MAVLink support itself.
 
 ## Open questions
 
-- Does binding to a source address on Linux send traffic over the intended interface without a routing rule, or does this case need binding to an interface by name?
-- Which profile gives a trustworthy go or no-go answer on LTE for the least data? `tiny` may be too noisy for a 5 Mbps upload target.
+- Is a source-based routing rule acceptable to set up on a companion computer, or does this case need binding to an interface by name?
+- Do the simulated 4G figures under opportunity 1 hold on a real modem?
 - Would a BlueOS extension be better maintained by Blue Robotics' community than by this project?
